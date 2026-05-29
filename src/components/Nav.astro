@@ -1,0 +1,84 @@
+---
+---
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-ar">عرض</span><span class="logo-en">AI</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#demo">جرّب المجاني</a>
+      <a href="#pricing">الأسعار</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#demo" class="btn-gold btn-sm">ابدأ الآن</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(5, 10, 21, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(26, 42, 74, 0.5);
+    padding: 12px 0;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .logo-ar {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-en {
+    color: var(--cyan);
+    font-family: var(--font-en);
+    font-size: 1.3rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--white);
+  }
+
+  .btn-sm {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+</style>

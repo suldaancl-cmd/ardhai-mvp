@@ -1,0 +1,135 @@
+---
+const plans = [
+  {
+    name: 'مجاني',
+    nameEn: 'Free',
+    price: '$0',
+    period: '',
+    features: ['عرض سعر واحد شهرياً', 'عربي + إنجليزي', 'PDF تحميل', 'بدون بطاقة ائتمان'],
+    cta: 'ابدأ مجاناً',
+    highlighted: false,
+  },
+  {
+    name: 'أساسي',
+    nameEn: 'Starter',
+    price: '$49',
+    period: '/شهر',
+    features: ['5 عروض شهرياً', 'عربي + إنجليزي + لغات إضافية', 'PDF + واتساب', '3 عملات', 'ذاكرة 50 عميل'],
+    cta: 'ابدأ الآن',
+    highlighted: true,
+  },
+  {
+    name: 'احترافي',
+    nameEn: 'Business',
+    price: '$149',
+    period: '/شهر',
+    features: ['عروض غير محدودة', 'كل اللغات', 'PDF + واتساب + إيميل', 'عملات غير محدودة', 'ذاكرة عميل غير محدودة', 'تقارير وتحليلات', 'API تكامل'],
+    cta: 'الأكثر طلباً',
+    highlighted: false,
+  },
+];
+---
+<section id="pricing" class="pricing">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center">أسعار تنافسية — ابدأ مجاناً</h2>
+    <p class="section-subtitle">لا تحتاج بطاقة ائتمان — جرّب العرض المجاني وقرّر بعدين</p>
+    <div class="pricing-grid">
+      {plans.map((plan) => (
+        <div class:list={['pricing-card', 'glass-card', { highlighted: plan.highlighted }]}>
+          {plan.highlighted && <div class="popular-badge">الأكثر شعبية</div>}
+          <div class="plan-name">{plan.name}</div>
+          <div class="plan-name-en">{plan.nameEn}</div>
+          <div class="plan-price">
+            {plan.price}<span class="plan-period">{plan.period}</span>
+          </div>
+          <ul class="plan-features">
+            {plan.features.map((f) => (
+              <li>✓ {f}</li>
+            ))}
+          </ul>
+          <button class:list={[plan.highlighted ? 'btn-gold' : 'btn-outline', 'plan-cta']}>
+            {plan.cta}
+          </button>
+        </div>
+      ))}
+    </div>
+    <p style="text-align:center;margin-top:32px;color:var(--gray);font-size:0.9rem">
+      💼 تحتاج حل مخصص؟ <a href="#top" style="color:var(--gold)">تواصل معنا</a> لباقة Enterprise ($500–2,000 setup)
+    </p>
+  </div>
+</section>
+
+<style>
+  .pricing { background: var(--dark-surface); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .pricing-card.highlighted {
+    border-color: var(--gold);
+    transform: scale(1.03);
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--gold), #c49a3a);
+    color: #050a15;
+    padding: 4px 20px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .plan-name { font-size: 1.2rem; font-weight: 700; color: var(--white); }
+  .plan-name-en { font-size: 0.85rem; color: var(--gray); font-family: var(--font-en); margin-bottom: 16px; }
+
+  .plan-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    font-family: var(--font-en);
+    margin-bottom: 24px;
+  }
+
+  .plan-period {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--gray);
+  }
+
+  .plan-features {
+    list-style: none;
+    text-align: right;
+    margin-bottom: 24px;
+  }
+
+  .plan-features li {
+    padding: 6px 0;
+    color: var(--gray-light);
+    font-size: 0.9rem;
+  }
+
+  .plan-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .pricing-card.highlighted { transform: none; }
+  }
+</style>

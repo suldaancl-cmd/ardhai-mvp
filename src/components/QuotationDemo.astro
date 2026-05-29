@@ -1,0 +1,312 @@
+---
+// Demo data for 3 pre-made quotations
+const demos = [
+  {
+    id: 'keitt',
+    company: 'Keitt Group',
+    companyAr: 'مجموعة كيت',
+    client: 'Al Rashid Trading LLC, Dubai',
+    clientAr: 'الرشيد للتجارة، دبي',
+    currency: 'USD',
+    items: [
+      { nameEn: 'Hass Avocado Premium Grade', nameAr: 'أفوكادو هاس ممتاز', qty: 5000, unit: 'kg', price: 4.50 },
+      { nameEn: 'Kent Mango Export Grade', nameAr: 'مانجو كنت تصدير', qty: 3000, unit: 'kg', price: 3.20 },
+      { nameEn: 'Fresh Herbs (Basil, Mint, Cilantro)', nameAr: 'أعشاب طازجة (ريحان، نعناع، كزبرة)', qty: 500, unit: 'kg', price: 8.00 },
+    ],
+    validDays: 14,
+  },
+  {
+    id: 'mula',
+    company: 'Mula Export Limited',
+    companyAr: 'مولا للتصدير',
+    client: 'Gulf Fresh Foods, Abu Dhabi',
+    clientAr: 'الخليج للأغذية الطازجة، أبوظبي',
+    currency: 'AED',
+    items: [
+      { nameEn: 'Baby Corn Sweet Grade', nameAr: 'ذرة حلوة صغيرة', qty: 2000, unit: 'kg', price: 12.00 },
+      { nameEn: 'Sugar Snap Peas', nameAr: 'بازلاء سكرية', qty: 1500, unit: 'kg', price: 18.50 },
+      { nameEn: 'French Beans Extra Fine', nameAr: 'فاصوليا فرنسية فاخرة', qty: 3000, unit: 'kg', price: 9.75 },
+    ],
+    validDays: 10,
+  },
+  {
+    id: 'dairaan',
+    company: 'Dairaan Limited',
+    companyAr: 'دارعان المحدودة',
+    client: 'Emirates Fruits & Vegetables, Sharjah',
+    clientAr: 'الفواكه والخضروات الإماراتية، الشارقة',
+    currency: 'AED',
+    items: [
+      { nameEn: 'Passion Fruit Purple Grade A', nameAr: 'فاكهة الباشن فركت بنفسجي درجة أولى', qty: 1000, unit: 'kg', price: 22.00 },
+      { nameEn: 'Macadamia Nuts Raw Premium', nameAr: 'مكسرات ماكاداميا خام ممتازة', qty: 500, unit: 'kg', price: 85.00 },
+      { nameEn: 'Kenya AA Coffee Green Beans', nameAr: 'قهوة كينية AA حبوب خضراء', qty: 2000, unit: 'kg', price: 14.50 },
+    ],
+    validDays: 14,
+  },
+]
+---
+<section id="demo" class="demo-section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center">جرّب عرض سعر حقيقي مجاناً</h2>
+    <p class="section-subtitle">اختر شركة — وشاهد كيف يظهر العرض بالعربي والإنجليزي</p>
+
+    <div class="demo-tabs">
+      {demos.map((d) => (
+        <button class:demo-tab="true" data-demo={d.id} data-demoobj={JSON.stringify(d)}>
+          {d.company}
+        </button>
+      ))}
+    </div>
+
+    <div class="demo-grid" id="demoGrid">
+      <!-- English Quotation -->
+      <div class="quotation-doc" id="quotationEn">
+        <div class="q-header">
+          <div class="q-from">
+            <strong id="qCompanyEn">Keitt Group</strong><br/>
+            <span style="color:#6b7280;font-size:0.85rem">Nairobi, Kenya | Fresh Produce Exporter</span>
+          </div>
+          <div class="q-meta">
+            <div class="q-ref">REF: <strong id="qRef">QT-2026-001</strong></div>
+            <div class="q-date">Date: <strong id="qDate"></strong></div>
+          </div>
+        </div>
+
+        <div class="q-to" style="margin:20px 0;padding:16px;background:#f8fafc;border-radius:8px">
+          <div style="font-size:0.8rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Quotation For</div>
+          <strong id="qClientEn">Al Rashid Trading LLC</strong><br/>
+          <span style="color:#6b7280;font-size:0.9rem" id="qClientAddrEn">Dubai, UAE</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product Description</th>
+              <th>Qty</th>
+              <th>Unit</th>
+              <th>Unit Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="qBodyEn"></tbody>
+        </table>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:16px">
+          <table style="width:280px">
+            <tr class="total-row">
+              <td>Subtotal</td>
+              <td id="qSubtotalEn" style="font-family:'Inter',monospace"></td>
+            </tr>
+            <tr>
+              <td style="color:#6b7280;font-size:0.85rem">Valid for</td>
+              <td id="qValidEn" style="color:#6b7280;font-size:0.85rem"></td>
+            </tr>
+          </table>
+        </div>
+
+        <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:0.8rem;color:#6b7280">
+          <strong>Terms:</strong> Payment via wire transfer (TT) 30% advance, 70% against shipping documents. 
+          Prices are FOB Nairobi. Shipping arranged upon request.
+        </div>
+      </div>
+
+      <!-- Arabic Quotation -->
+      <div class="quotation-doc rtl" id="quotationAr">
+        <div class="q-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="q-from">
+            <strong id="qCompanyAr">مجموعة كيت</strong><br/>
+            <span style="color:#6b7280;font-size:0.85rem">نيروبي، كينيا | مصدر منتجات طازجة</span>
+          </div>
+          <div class="q-meta" style="text-align:left">
+            <div class="q-ref">مرجع: <strong id="qRefAr">QT-2026-001</strong></div>
+            <div class="q-date">التاريخ: <strong id="qDateAr"></strong></div>
+          </div>
+        </div>
+
+        <div class="q-to" style="margin:20px 0;padding:16px;background:#f8fafc;border-radius:8px">
+          <div style="font-size:0.8rem;color:#6b7280;margin-bottom:4px">عرض سعر لـ</div>
+          <strong id="qClientAr">الرشيد للتجارة</strong><br/>
+          <span style="color:#6b7280;font-size:0.9rem" id="qClientAddrAr">دبي، الإمارات</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>وصف المنتج</th>
+              <th>الكمية</th>
+              <th>الوحدة</th>
+              <th>سعر الوحدة</th>
+              <th>الإجمالي</th>
+            </tr>
+          </thead>
+          <tbody id="qBodyAr"></tbody>
+        </table>
+
+        <div style="display:flex;justify-content:flex-start;margin-top:16px">
+          <table style="width:280px">
+            <tr class="total-row">
+              <td>المجموع</td>
+              <td id="qSubtotalAr" style="font-family:'Tajawal',sans-serif"></td>
+            </tr>
+            <tr>
+              <td style="color:#6b7280;font-size:0.85rem">صالح لمدة</td>
+              <td id="qValidAr" style="color:#6b7280;font-size:0.85rem"></td>
+            </tr>
+          </table>
+        </div>
+
+        <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:0.8rem;color:#6b7280">
+          <strong>الشروط:</strong> الدفع عن طريق التحويل البنكي — 30% مقدماً و70% عند مستندات الشحن. 
+          الأسعار تسليم فوب نيروبي. يتم ترتيب الشحن عند الطلب.
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-cta" style="text-align:center;margin-top:32px">
+      <button class="btn-gold" id="printBtn">
+        📄 طباعة / حفظ PDF
+      </button>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ demos }}>
+  // Populate first demo on load
+  function renderDemo(demoId) {
+    const demo = demos.find(d => d.id === demoId);
+    if (!demo) return;
+
+    const ref = 'QT-2026-' + String(Math.floor(Math.random() * 999)).padStart(3, '0');
+    const date = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const dateAr = new Date().toLocaleDateString('ar-SA', { day: '2-digit', month: 'short', year: 'numeric' });
+
+    document.getElementById('qCompanyEn').textContent = demo.company;
+    document.getElementById('qRef').textContent = ref;
+    document.getElementById('qDate').textContent = date;
+    document.getElementById('qClientEn').textContent = demo.client;
+    document.getElementById('qClientAddrEn').textContent = demo.clientAr.split('،')[1]?.trim() || '';
+
+    document.getElementById('qCompanyAr').textContent = demo.companyAr;
+    document.getElementById('qRefAr').textContent = ref;
+    document.getElementById('qDateAr').textContent = dateAr;
+    document.getElementById('qClientAr').textContent = demo.clientAr;
+    document.getElementById('qClientAddrAr').textContent = demo.client.split(',')[1]?.trim() || '';
+
+    const bodyEn = document.getElementById('qBodyEn');
+    const bodyAr = document.getElementById('qBodyAr');
+    bodyEn.innerHTML = '';
+    bodyAr.innerHTML = '';
+
+    let total = 0;
+    demo.items.forEach((item, i) => {
+      const lineTotal = item.qty * item.price;
+      total += lineTotal;
+      const sym = demo.currency === 'USD' ? '$' : demo.currency === 'AED' ? 'AED ' : 'KES ';
+
+      bodyEn.innerHTML += `<tr>
+        <td>${i + 1}</td>
+        <td><strong>${item.nameEn}</strong></td>
+        <td style="font-family:'Inter',monospace">${item.qty.toLocaleString()}</td>
+        <td>${item.unit}</td>
+        <td style="font-family:'Inter',monospace">${sym}${item.price.toFixed(2)}</td>
+        <td style="font-family:'Inter',monospace;font-weight:600">${sym}${lineTotal.toLocaleString()}</td>
+      </tr>`;
+
+      bodyAr.innerHTML += `<tr>
+        <td>${i + 1}</td>
+        <td><strong>${item.nameAr}</strong></td>
+        <td style="font-family:'Tajawal',sans-serif">${item.qty.toLocaleString('ar-SA')}</td>
+        <td>${item.unit === 'kg' ? 'كجم' : item.unit}</td>
+        <td style="font-family:'Tajawal',sans-serif">${sym}${item.price.toFixed(2)}</td>
+        <td style="font-family:'Tajawal',sans-serif;font-weight:600">${sym}${lineTotal.toLocaleString()}</td>
+      </tr>`;
+    });
+
+    const sym = demo.currency === 'USD' ? '$' : demo.currency === 'AED' ? 'AED ' : 'KES ';
+    document.getElementById('qSubtotalEn').textContent = sym + total.toLocaleString();
+    document.getElementById('qSubtotalAr').textContent = sym + total.toLocaleString();
+    document.getElementById('qValidEn').textContent = demo.validDays + ' days from date';
+    document.getElementById('qValidAr').textContent = demo.validDays + ' يوم من التاريخ';
+  }
+
+  // Tab click handlers
+  document.querySelectorAll('.demo-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderDemo(tab.dataset.demo);
+    });
+  });
+
+  // Print button
+  document.getElementById('printBtn')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  // Render first demo
+  const firstTab = document.querySelector('.demo-tab');
+  if (firstTab) {
+    firstTab.classList.add('active');
+    renderDemo(firstTab.dataset.demo);
+  }
+</script>
+
+<style>
+  .demo-section { background: var(--dark-bg); }
+
+  .demo-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .demo-tab {
+    padding: 12px 28px;
+    background: var(--dark-card);
+    color: var(--gray);
+    border: 1px solid var(--dark-border);
+    border-radius: 10px;
+    font-family: var(--font-en);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .demo-tab:hover {
+    border-color: var(--gold);
+    color: var(--white);
+  }
+
+  .demo-tab.active {
+    background: linear-gradient(135deg, rgba(212,168,83,0.15), rgba(6,182,212,0.1));
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .q-from strong { font-size: 1.1rem; color: #1a1a1a; }
+  .q-meta { text-align: right; font-size: 0.85rem; color: #6b7280; }
+  .q-ref { margin-bottom: 4px; }
+
+  @media (max-width: 768px) {
+    .demo-grid { grid-template-columns: 1fr; }
+    .quotation-doc { font-size: 0.85rem; padding: 20px; }
+  }
+</style>

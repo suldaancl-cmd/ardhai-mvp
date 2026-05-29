@@ -1,0 +1,62 @@
+---
+const features = [
+  { icon: '⚡', title: 'توليد فوري', desc: 'أدخل بيانات المنتج والسعر — واحصل على عرض ثنائي اللغة خلال 30 ثانية' },
+  { icon: '🌐', title: 'عربي + إنجليزي', desc: 'وصف المنتجات بالعربي والإنجليزي تلقائياً — لا حاجة لمترجم' },
+  { icon: '💱', title: 'عملات متعددة', desc: 'KES, USD, AED, SAR — حوّل الأسعار بضغطة واحدة' },
+  { icon: '📱', title: 'واتساب أولاً', desc: 'أرسل العرض مباشرة عبر واتساب أو حمّل PDF احترافي' },
+  { icon: '🧠', title: 'ذاكرة العميل', desc: 'النظام يتذكر بيانات العملاء — عروض أسرع كل مرة' },
+  { icon: '📊', title: 'تقارير ذكية', desc: 'تتبع العروض المرسلة والردود ومعدل التحويل' },
+];
+---
+<section id="features" class="features">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center">كل ما تحتاجه لعرض سعر يكسب الصفقة</h2>
+    <p class="section-subtitle">منصة واحدة تؤتمت عروض الأسعار ثنائية اللغة — صُممت خصيصاً لشركات التصدير</p>
+    <div class="features-grid">
+      {features.map((f) => (
+        <div class="feature-card glass-card reveal">
+          <div class="feature-icon">{f.icon}</div>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features { background: var(--dark-surface); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .feature-card p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .features-grid { grid-template-columns: 1fr; }
+  }
+</style>

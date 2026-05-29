@@ -1,0 +1,271 @@
+---
+---
+<section class="hero hero-gradient">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>مدعوم بالذكاء الاصطناعي</span>
+      </div>
+      <h1>
+        عروض أسعار احترافية<br/>
+        <span class="gold-text">بالعربي والإنجليزي</span><br/>
+        خلال 30 ثانية
+      </h1>
+      <p class="hero-desc">
+        منصة ذكية تولّد عروض أسعار ثنائية اللغة لشركات التصدير — جاهزة للإرسال عبر واتساب أو PDF. 
+        اجعل أول انطباع يكسب الصفقة.
+      </p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn-gold">
+          جرّب مجاناً
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="#how" class="btn-outline">كيف يعمل؟</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">30</span>
+          <span class="stat-label">ثانية لإنشاء عرض</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">2</span>
+          <span class="stat-label">لغة (عربي + إنجليزي)</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">عملات مدعومة</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="preview-card glass-card">
+        <div class="preview-header">
+          <span class="preview-dot" style="background:var(--gold)"></span>
+          <span class="preview-title">عرض سعر — Keitt Group</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-row">
+            <span>Hass Avocado Premium</span>
+            <span class="preview-price">$4.50/kg</span>
+          </div>
+          <div class="preview-row">
+            <span>أفوكادو هاس ممتاز</span>
+            <span class="preview-price">KES 580/kg</span>
+          </div>
+          <div class="preview-row">
+            <span>Mango Kent Export Grade</span>
+            <span class="preview-price">$3.20/kg</span>
+          </div>
+          <div class="preview-divider"></div>
+          <div class="preview-total">
+            <span>الإجمالي / Total</span>
+            <span class="preview-total-price">$45,200</span>
+          </div>
+          <div class="preview-actions">
+            <span class="preview-btn preview-btn-wa">📱 واتساب</span>
+            <span class="preview-btn preview-btn-pdf">📄 PDF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 140px 0 80px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(212, 168, 83, 0.1);
+    border: 1px solid rgba(212, 168, 83, 0.2);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--emerald);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    color: var(--gray);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 520px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--dark-border);
+  }
+
+  /* Preview card */
+  .preview-card {
+    animation: float 6s ease-in-out infinite;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .preview-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--dark-border);
+  }
+
+  .preview-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .preview-title {
+    color: var(--gray-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .preview-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 0.9rem;
+    color: var(--gray-light);
+  }
+
+  .preview-price {
+    color: var(--white);
+    font-weight: 600;
+    font-family: var(--font-en);
+  }
+
+  .preview-divider {
+    height: 1px;
+    background: var(--dark-border);
+    margin: 12px 0;
+  }
+
+  .preview-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .preview-total-price {
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-family: var(--font-en);
+  }
+
+  .preview-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .preview-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .preview-btn-wa {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald);
+  }
+
+  .preview-btn-pdf {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--cyan);
+  }
+
+  @media (max-width: 768px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      text-align: center;
+    }
+    .hero-desc { margin: 0 auto 32px; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .preview-card { max-width: 100%; }
+  }
+</style>
